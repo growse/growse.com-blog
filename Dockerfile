@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:26.13.1 as assets-builder
+FROM node:26.14.0 as assets-builder
 
 WORKDIR /blog/_web
 
@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/usr/local/bundle/cache \
 
 RUN bundle exec jekyll b
 
-FROM node:26.13.1 as search-index-builder
+FROM node:26.14.0 as search-index-builder
 
 COPY --from=assets-builder /blog/_web/node_modules /app/node_modules
 COPY --from=builder /app/_site /site
